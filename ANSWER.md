@@ -1,5 +1,19 @@
 # 复现指引
 
+## 构建与启动
+```bash
+unset AMENT_PREFIX_PATH COLCON_PREFIX_PATH CMAKE_PREFIX_PATH
+unset ROS_PACKAGE_PATH PYTHONPATH LD_LIBRARY_PATH
+
+source /opt/ros/jazzy/setup.bash &&
+rosdep update &&
+rosdep install --from-paths src --ignore-src --rosdistro jazzy -y &&
+source /opt/ros/jazzy/setup.bash &&
+colcon build --symlink-install &&
+source install/local_setup.bash &&
+ros2 launch training_control control.launch.py
+```
+
 ## 启动键盘控制
 
 ```bash
