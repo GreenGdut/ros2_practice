@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<robot name="training_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find training_description)/urdf/platform.xacro"/>
+  <xacro:arg name="sensors" default="false"/>
+  <xacro:training_platform with_sensors="$(arg sensors)"/>
+
+  <xacro:macro name="arm_control_joint" params="joint_name">
+    <joint name="${joint_name}">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <ros2_control name="training_ros2_control" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>  
+    <joint name="front_left_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="front_right_wheel_joint">
+        <command_interface name="velocity"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+    </joint>
+    <joint name="rear_left_wheel_joint">
+        <command_interface name="velocity"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+    </joint>
+    <joint name="rear_right_wheel_joint">
+        <command_interface name="velocity"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+    </joint>
+    <xacro:arm_control_joint joint_name="arm_1_joint"/>
+    <xacro:arm_control_joint joint_name="arm_2_joint"/>
+    <xacro:arm_control_joint joint_name="arm_3_joint"/>
+    <xacro:arm_control_joint joint_name="arm_4_joint"/>
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so"
+            name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find training_control)/config/controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+  
+
+</robot>  
